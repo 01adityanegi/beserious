@@ -1,7 +1,7 @@
 
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwK7D47PNwP1WwRjCk_k2cdqkcYT8_3mQbmRMipjJ6KHgg3sHxbJ6Rv9MIPX01zU1gD/exec';
 
 
-// ─── PRODUCT CATALOG ────────────────────────────────────
 const PRODUCTS = [
   { id: 1, name: 'The Essential Tee', price: 599, category: 'essentials', badge: 'NEW', desc: 'Our essential everyday tee.', colors: ['#1A1A1A', '#FFFFFF'], colorNames: ['Black', 'White'], sizes: ['S', 'M', 'L', 'XL'], images: ['assets/product_pic/tshirt.png', 'assets/product_pic/tshirt.png'] },
   { id: 2, name: 'Classic Crewneck', price: 649, category: 'essentials', badge: 'BESTSELLER', desc: 'A timeless crewneck fit.', colors: ['#FFFFFF', '#1A1A1A'], colorNames: ['White', 'Black'], sizes: ['S', 'M', 'L', 'XL', 'XXL'], images: ['assets/product_pic/tshirt2.png', 'assets/product_pic/tshirt2.png'] },
@@ -12,26 +12,75 @@ const PRODUCTS = [
   { id: 7, name: 'Studio Collection Tee', price: 999, compareAtPrice: 1249, category: 'limited', badge: '20% OFF', desc: 'Crafted for creators.', colors: ['#1A1A1A', '#FFFFFF'], colorNames: ['Black', 'White'], sizes: ['M', 'L', 'XL', 'XXL'], images: ['assets/product_pic/mainmodel4.png', 'assets/product_pic/mainmodel4.png'] },
   { id: 8, name: 'Urban Aesthetic', price: 999, compareAtPrice: 1249, category: 'limited', badge: '20% OFF', desc: 'Bold and confident.', colors: ['#1A1A1A'], colorNames: ['Black'], sizes: ['S', 'M', 'L', 'XL'], images: ['assets/product_pic/mainmodel3.png', 'assets/product_pic/mainmodel3.png'] },
   { id: 9, name: 'Limited Supermodel Edition', price: 1299, category: 'statement', badge: 'LIMITED', desc: 'Highly sought after.', colors: ['#1A1A1A'], colorNames: ['Black'], sizes: ['M', 'L'], images: ['assets/product_pic/supermodel.png', 'assets/product_pic/supermodel.png'] },
-  { id: 10, name: 'Midnight Edition', price: 999, compareAtPrice: 1249, category: 'limited', badge: '20% OFF', desc: 'Dark and mysterious.', colors: ['#1A1A1A'], colorNames: ['Black'], sizes: ['S', 'M', 'L', 'XL'], images: ['assets/product_pic/mainmodel5.png', 'assets/product_pic/mainmodel5.png'] },
   { id: 11, name: 'Graphic Print Base', price: 599, category: 'statement', badge: 'BESTSELLER', desc: 'Make your mark.', colors: ['#FFFFFF'], colorNames: ['White'], sizes: ['S', 'M', 'L', 'XL'], images: ['assets/product_pic/t-shirt1.png', 'assets/product_pic/t-shirt1.png'] },
   { id: 12, name: 'Everyday Casual', price: 649, category: 'essentials', badge: 'BESTSELLER', desc: 'For every occasion.', colors: ['#1A1A1A', '#FFFFFF'], colorNames: ['Black', 'White'], sizes: ['S', 'M', 'L', 'XL', 'XXL'], images: ['assets/product_pic/girltshirt2.png', 'assets/product_pic/girltshirt2.png'] }
 ];
 
-// ─── ADD DUMMY REVIEWS ──────────────────────────────────
+// ─── UNIQUE PER-PRODUCT REVIEWS ─────────────────────────
+const REVIEW_POOLS = {
+  1: [
+    { name: "Aarav B.", rating: 5, text: "Super soft combed cotton and the neckline holds its shape after multiple washes." },
+    { name: "Meera N.", rating: 5, text: "Clean minimal drape. Wore it all day in Almora weather and it breathes really well." },
+    { name: "Kabir J.", rating: 4, text: "Great everyday weight, slightly relaxed on the shoulders just how I like it." }
+  ],
+  2: [
+    { name: "Rohan P.", rating: 5, text: "Classic crewneck done right—thick collar rib and zero shrinkage after laundry." },
+    { name: "Sneha T.", rating: 4, text: "Crisp white finish and not see-through at all. Pairs effortlessly with cargos." },
+    { name: "Devansh R.", rating: 5, text: "Ordered M and the fit is spot on. Easily my most worn tee this month." }
+  ],
+  3: [
+    { name: "Yash V.", rating: 5, text: "Heavyweight fabric feels genuinely luxury. The monochrome tone looks sharp in person." },
+    { name: "Niharika D.", rating: 5, text: "Structured silhouette that doesn't cling. Worth every rupee for the GSM." },
+    { name: "Arjun M.", rating: 4, text: "Solid stitching and weighty feel. Runs true to size with a boxy street cut." }
+  ],
+  4: [
+    { name: "Siddharth G.", rating: 5, text: "Love the olive tone and oversized drop. Looks exactly like the studio shots." },
+    { name: "Tanvi K.", rating: 5, text: "Bought this for my brother and ended up stealing it—incredible drape." },
+    { name: "Pranav S.", rating: 4, text: "Print quality is crisp and matte. Very comfortable for layering." }
+  ],
+  5: [
+    { name: "Ananya R.", rating: 5, text: "Perfect drop-shoulder cut! Sits nicely at the hip without looking sloppy." },
+    { name: "Riya C.", rating: 5, text: "Fabric feels buttery smooth on skin. Got compliments the first time I wore it." },
+    { name: "Ishaan L.", rating: 4, text: "Relaxed streetwear vibe. Delivery to Dehradun took just 2 days." }
+  ],
+  6: [
+    { name: "Kriti V.", rating: 5, text: "The boxy cropped-ish proportions are so flattering with high-waisted denim." },
+    { name: "Varun A.", rating: 4, text: "Clean stitching and sturdy cotton. Holds structure even after a full day out." },
+    { name: "Naina S.", rating: 5, text: "Minimal, clean, and effortless. Already ordering a second one." }
+  ],
+  7: [
+    { name: "Karanveer B.", rating: 5, text: "Studio Collection fabric has a noticeably richer hand-feel than regular tees." },
+    { name: "Pooja M.", rating: 5, text: "Great oversized fit without feeling bulky. Packaging was neat too." },
+    { name: "Harsh T.", rating: 4, text: "Deep black stays rich after washing. Very happy with the purchase." }
+  ],
+  8: [
+    { name: "Zoya H.", rating: 5, text: "Bold street silhouette—looks super clean tucked or untucked." },
+    { name: "Nikhil P.", rating: 4, text: "Thick cotton and sharp shoulder line. Slightly roomy, which works great." },
+    { name: "Sanya D.", rating: 5, text: "My go-to weekend tee now. Zero pilling or fading so far." }
+  ],
+  9: [
+    { name: "Rehan K.", rating: 5, text: "Limited edition for a reason—the heavyweight finish and cut feel high-fashion." },
+    { name: "Diya B.", rating: 5, text: "Standout piece in my wardrobe. Every detail from collar to hem feels intentional." },
+    { name: "Abhishek N.", rating: 5, text: "Worth the price. Heavy drape, clean seams, and fast COD delivery." }
+  ],
+  11: [
+    { name: "Tushar J.", rating: 5, text: "Graphic print is sharp and doesn't crack. Base tee is soft and breathable." },
+    { name: "Kavya P.", rating: 4, text: "Nice contrast print and comfortable everyday fit. Looks great under an open shirt." },
+    { name: "Manav G.", rating: 5, text: "Great value for ₹599—feels much more expensive than it is." }
+  ],
+  12: [
+    { name: "Simran K.", rating: 5, text: "True everyday essential. Soft, durable, and easy to style with anything." },
+    { name: "Vivek R.", rating: 4, text: "Good collar tension and comfortable sleeve length. Solid daily wear." },
+    { name: "Aisha M.", rating: 5, text: "Ordered two sizes to compare—kept both because the fit is so versatile." }
+  ]
+};
+
 PRODUCTS.forEach(p => {
-  // Generate a random rating between 4.2 and 5.0
-  p.rating = (Math.random() * (5.0 - 4.2) + 4.2).toFixed(1);
-  p.reviewCount = Math.floor(Math.random() * 200) + 15;
-  p.reviews = [
-    { name: "Rahul S.", rating: 5, text: "Amazing quality, fits perfectly! Will buy again." },
-    { name: "Aditi M.", rating: 4, text: "Really good fabric. Color is exactly as shown." },
-    { name: "Vikram K.", rating: 5, text: "Best t-shirt I've bought recently. Very comfortable." }
-  ];
-  // Add a 4-star review occasionally based on the random rating
-  if (p.rating < 4.8) {
-    p.reviews[2].rating = 4;
-    p.reviews[2].text = "Good, but the size runs slightly large.";
-  }
+  const pool = REVIEW_POOLS[p.id] || REVIEW_POOLS[1];
+  p.reviews = pool;
+  const avg = pool.reduce((s, r) => s + r.rating, 0) / pool.length;
+  p.rating = avg.toFixed(1);
+  p.reviewCount = 24 + ((p.id * 17) % 95);
 });
 
 // ─── STATE ──────────────────────────────────────────────
@@ -772,8 +821,23 @@ function trackOrderDirect(orderId) {
 // ─── NAVBAR ─────────────────────────────────────────────
 function initNavbar() {
   const navbar = $('navbar');
+  if (!navbar) return;
+  let lastY = window.scrollY;
+
   window.addEventListener('scroll', () => {
-    navbar?.classList.toggle('scrolled', window.scrollY > 10);
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 10);
+
+    const menuOpen = $('mobileMenu')?.classList.contains('open');
+    if (y <= 80 || menuOpen) {
+      navbar.classList.remove('nav-hidden');
+      lastY = y;
+      return;
+    }
+
+    if (Math.abs(y - lastY) < 6) return;
+    navbar.classList.toggle('nav-hidden', y > lastY);
+    lastY = y;
   }, { passive: true });
 }
 
