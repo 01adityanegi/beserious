@@ -184,11 +184,22 @@ select {
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--border);
   height: var(--nav-h);
-  transition: box-shadow 0.3s var(--ease);
+  transition: box-shadow 0.3s var(--ease), transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 #navbar.scrolled {
   box-shadow: var(--shadow-sm);
+}
+
+#navbar.nav-hidden {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #navbar {
+    transition: none;
+  }
 }
 
 .nav-inner {
@@ -2929,7 +2940,7 @@ select {
     print-color-adjust: exact;
   }
 }
-/* Accessibility / SEO Utility */
+
 .visually-hidden {
   position: absolute;
   width: 1px;
